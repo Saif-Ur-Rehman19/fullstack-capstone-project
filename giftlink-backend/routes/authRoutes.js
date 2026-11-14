@@ -44,7 +44,6 @@ router.post('/register', async (req, res) => {
             lastName: req.body.lastName,
             password: hash,
             createdAt: new Date()
-
         });
 
 		 // {{insert code here}} //Task 5: Create JWT authentication with user._id as payload
