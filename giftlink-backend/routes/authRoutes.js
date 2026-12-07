@@ -84,7 +84,7 @@ router.post("/login", async (req, res) => {
       return res.status(404).json({ error: "User not found" });
     }
   } catch (error) {
-    logger.error(e);
+    logger.error(error);
     return res.status(500).send("Internal Server Error");
   }
 });
