@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const connectToDatabase = require('../models/db');
 const logger = require('../logger');
+const authorize = require('../middlewares/auth.middleware');
 
 router.get('/', async (req, res, next) => {
 	logger.info('/ called');
@@ -37,7 +38,7 @@ router.get('/:id', async (req, res, next) => {
 
 
 // Add a new gift
-router.post('/', async (req, res, next) => {
+router.post('/', authorize, async (req, res, next) => {
 	try {
 		const db = await connectToDatabase();
 		const collection = db.collection("gifts");

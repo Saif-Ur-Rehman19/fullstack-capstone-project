@@ -19,8 +19,6 @@ const JWT_SECRET = process.env.JWT_SECRET;
 
 router.post("/register", async (req, res) => {
   try {
-    // Task 1: Connect to `giftsdb` in MongoDB through `connectToDatabase` in `db.js`
-    // {{insert code here}}
     const db = await connectToDatabase();
 
     // Task 2: Access MongoDB collection
@@ -30,13 +28,16 @@ router.post("/register", async (req, res) => {
     //Task 3: Check for existing email
     // {{insert code here}}
     const existingEmail = await collection.findOne({ email: req.body.email });
-
+    if (existingEmail) {
+      logger.error("Email already exists");
+      return res.status(400).json({ error: "Email already exists" });
+    }
     const salt = await bcryptjs.genSalt(10);
     const hash = await bcryptjs.hash(req.body.password, salt);
     const email = req.body.email;
 
     // {{insert code here}} //Task 4: Save user details in database
-    const newUser = await collection.inserOne({
+    const newUser = await collection.insertOne({
       email: req.body.email,
       firstName: req.body.firstName,
       lastName: req.body.lastName,

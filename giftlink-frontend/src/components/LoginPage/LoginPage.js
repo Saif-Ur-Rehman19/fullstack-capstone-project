@@ -44,7 +44,6 @@ const LoginPage = () => {
         setIncorrectPassword("");
       }, 2000);
     }
-    console.log("Login invoked");
   };
   return (
     <div className="container mt-5">
