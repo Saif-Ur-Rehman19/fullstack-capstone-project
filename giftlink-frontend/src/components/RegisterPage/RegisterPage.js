@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./RegisterPage.css";
 import React from "react";
-import { useAppContext } from "../../hooks/useAppContext";
+import { useAppContext } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { urlConfig } from '../../config';
 
@@ -11,7 +11,7 @@ const RegisterPage = () => {
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [showerrr, setShowerr] = useState('');
+  const [showerr, setShowerr] = useState('');
 
   const navigate = useNavigate();
   const { setIsLoggedIn } = useAppContext();

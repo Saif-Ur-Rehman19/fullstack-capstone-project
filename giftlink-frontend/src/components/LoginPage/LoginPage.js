@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { urlConfig } from "../../config";
-import useAppContext from "../../context/AuthContext";
-import useNavigate from "react-router-dom";
+import {useAppContext} from "../../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 import "./LoginPage.css";
 
 const LoginPage = () => {
@@ -64,7 +64,7 @@ const LoginPage = () => {
                 value={email}
                 onChange={(e) => {
                   setEmail(e.target.value);
-                  setIncorrect("");
+                  setIncorrectPassword("");
                 }}
               />
             </div>
@@ -80,7 +80,7 @@ const LoginPage = () => {
                 value={password}
                 onChange={(e) => {
                   setPassword(e.target.value);
-                  setIncorrect("");
+                  setIncorrectPassword("");
                 }}
               />
 
@@ -94,7 +94,7 @@ const LoginPage = () => {
                   fontSize: "12px",
                 }}
               >
-                {incorrect}
+                {incorrectPassword}
               </span>
             </div>
             <button
